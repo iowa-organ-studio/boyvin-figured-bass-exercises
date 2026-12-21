@@ -57,7 +57,7 @@ function applyDoubleLength(krn){
   for(const line of lines){if(line.startsWith('**')){kern=line.split('\t').map((x,i)=>x==='**kern'?i:-1).filter(i=>i>=0);break;}}
   return lines.map(line=>{const cells=line.split('\t');
     for(let i=0;i<cells.length;i++){let t=cells[i];if(t==='*met(c)')cells[i]='*M4/2';else if(t==='*met(c|)')cells[i]='*M2/2';else{const m=t.match(/^\*M(\d+)\/(\d+)$/);if(m&&Number(m[2])>=2)cells[i]=`*M${m[1]}/${Number(m[2])/2}`;}}
-    for(const i of kern){const t=cells[i];if(!t||/^[*.!=]/.test(t))continue;cells[i]=t.replace(/^(\d+)(\.*)(.*)$/,(_,n,d,rest)=>{const v=Number(n);return (v===1?'0':v%2===0?String(v/2):n)+d+rest.replace(/[LJ]/g,'');});}
+    for(const i of kern){const t=cells[i];if(!t||/^[*.!=]/.test(t))continue;cells[i]=t.split(' ').map(s=>s.replace(/^([(\[{&;<>]*)(\d+)(\.*)(.*)$/,(_,pre,n,d,rest)=>{const v=Number(n);return pre+(v===1?'0':v%2===0?String(v/2):n)+d+rest.replace(/[LJ]/g,'');})).join(' ');}
     return cells.join('\t');
   }).join('\n');
 }
