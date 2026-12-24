@@ -124,3 +124,38 @@ footer img{width:min(100%,660px)}
 .top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 
 body{--history-accent:#D3A800;}
+
+/* Scale/spacing steppers: finger-sized targets */
+.stepper{display:flex;gap:10px;margin-top:8px}
+.stepper .step{min-width:52px;min-height:48px;padding:0 18px;border:2px solid #000;border-radius:12px;background:#ffcd00;color:#000;font-size:28px;font-weight:800;line-height:1;touch-action:manipulation}
+.stepper .step:active{background:#e6b800}
+.wheel-segment[aria-disabled="true"]{cursor:default}
+
+/* Steppers sit left of the slider */
+.settings .display .control{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+.settings .display .control label{grid-column:1/-1;display:flex;justify-content:space-between}
+.settings .display .control .stepper{margin-top:8px}
+.settings .display .control input[type=range]{margin:8px 0 0;width:100%;min-width:0}
+/* Full-length exercises: music spans the row, key wheel takes the difficulty wheel's slot */
+.top-grid.full-length{grid-template-columns:minmax(0,1fr)}
+.settings .keycard{display:flex;flex-direction:column;align-items:center;padding:9px 12px;min-width:0}
+.settings .keycard h2{margin:0 0 3px;font-size:19px}
+.settings .keycard #keyWheel{width:100%;display:flex;justify-content:center}
+.settings .keycard svg{width:100%;max-width:280px;height:auto;margin:3px auto 0}
+.settings .keycard #keyCount{margin:3px 0 0}
+
+/* Tighter display card; difficulty wheel fills its (equal-height) card */
+.stepper{gap:8px;margin-top:4px}
+.stepper .step{min-width:44px;min-height:40px;padding:0 12px;font-size:24px;border-radius:10px}
+.settings .display{padding:10px 16px;gap:4px}
+.settings .display .control{margin:0 0 2px;row-gap:0}
+.settings .display .control .stepper{margin-top:4px}
+.settings .display .control input[type=range]{margin-top:4px}
+.settings .options{padding-top:4px}
+.settings .option-row{margin:5px 0;gap:6px}
+.settings .choices button{padding:6px 10px}
+.difficulty-card{display:flex;flex-direction:column}
+@media(min-width:761px){
+  .difficulty-card #difficultyWheel{position:relative;flex:1;min-height:200px}
+  .difficulty-card #difficultyWheel svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+}

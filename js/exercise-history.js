@@ -35,7 +35,8 @@ function render(){
   const rows=new Map();let skipped=0;
   for(const a of selected){const key=normalizeKey(a.key);if(!key){skipped++;continue}
     const rawName=String(a.exercise||"Unknown exercise");
-    const name=activeApp==="cpe-bach" ? rawName.replace(/^C\.?\s*P\.?\s*E\.?\s*Bach\s*[—–:-]\s*/i, "") : rawName;
+    let name=activeApp==="cpe-bach" ? rawName.replace(/^C\.?\s*P\.?\s*E\.?\s*Bach\s*[—–:-]\s*/i, "") : rawName;
+    name=name.replace(/^boyvin[ _](\d+)([a-z]?)$/i,(_,n,l)=>"Boyvin "+n+l.toUpperCase());
     if(!rows.has(name))rows.set(name,new Map());
     const counts=rows.get(name);counts.set(key,(counts.get(key)||0)+1);
   }
